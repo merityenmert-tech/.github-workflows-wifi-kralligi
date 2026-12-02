@@ -15,18 +15,23 @@ Aynı Wi-Fi'daki telefonların birlikte oynadığı, internetsiz yerel MMORPG pr
 
 ## Oynamak için
 
-1. Sunucu telefonda Termux ile çalışır:
-   ```bash
-   pkg install nodejs -y
-   cd ~/wifi-kralligi && node server.js
-   ```
-2. Sunucunun yazdığı adresi (ör. `192.168.43.1:3000`) APK'daki bağlantı ekranına yaz.
-   Sunucu telefonu için "Bu telefon" düğmesi yeterli.
-3. Geri tuşu oyundan bağlantı ekranına döner.
+**Tek başına:** APK'yı aç, **Tek başıma oyna**'ya bas. İnternet, Termux ya da sunucu gerekmez;
+oyun mantığı telefonun içinde (WebView'da) çalışır.
 
-Ayrıntılı oyun ve Termux kurulumu: `wifi-kralligi/README.md`.
+**Arkadaşlarla (aynı Wi-Fi):** Bir telefonda Termux ile sunucuyu çalıştır:
+```bash
+pkg install nodejs -y
+cd ~/wifi-kralligi && node server.js
+```
+Sunucunun yazdığı adresi (ör. `192.168.43.1:3000`) APK'daki bağlantı ekranına yaz.
 
-## Not
+Geri tuşu oyundan ana ekrana döner. Ayrıntılı oyun ve Termux kurulumu: `wifi-kralligi/README.md`.
 
-Bu APK bir **istemcidir**; sunucuyu içinde barındırmaz. Sunucu da APK'nın içine gömülsün
-istenirse (nodejs-mobile ile) bir sonraki adım olarak eklenebilir.
+## Geliştirici notu
+
+`wifi-kralligi/public/local-server.js`, `server.js` içindeki oyun mantığından otomatik
+üretilir. `server.js` değişirse yeniden üret:
+```bash
+python3 wifi-kralligi/tools/make-local-server.py
+node wifi-kralligi/tools/solo-test.js
+```
