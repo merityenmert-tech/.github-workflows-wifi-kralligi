@@ -31,6 +31,8 @@ jobs:
         run: |
           node --check server.js
           node --check public/game.js
+          node --check public/local-server.js
+          node tools/solo-test.js
 
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
