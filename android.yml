@@ -1,0 +1,61 @@
+name: Wi-Fi Krallığı APK
+
+# Depo ana klasöründeki wifi-kralligi-apk.zip dosyasını açar ve APK üretir.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ZIP'i aç
+        run: |
+          test -f wifi-kralligi-apk.zip || { echo "wifi-kralligi-apk.zip depo ana klasöründe yok"; exit 1; }
+          rm -rf src && mkdir src
+          unzip -q wifi-kralligi-apk.zip -d src
+          # ZIP tek bir üst klasörle gelmişse içeri gir.
+          if [ ! -d src/android ] && [ "$(ls src | wc -l)" = 1 ]; then
+            mv src/*/* src/ 2>/dev/null || true
+          fi
+          ls src
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Sunucu kod kontrolü
+        working-directory: src/wifi-kralligi
+        run: |
+          node --check server.js
+          node --check public/game.js
+          node --check public/local-server.js
+          node --check public/gl3d.js
+          node tools/solo-test.js
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+
+      - name: SDK bileşenleri
+        run: |
+          SDKM="$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)"
+          echo "sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0" || true
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: APK derle
+        working-directory: src/android
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WifiKralligi-apk
+          path: src/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
