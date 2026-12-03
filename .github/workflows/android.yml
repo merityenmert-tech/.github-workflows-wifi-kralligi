@@ -32,6 +32,7 @@ jobs:
           node --check server.js
           node --check public/game.js
           node --check public/local-server.js
+          node --check public/gl3d.js
           node tools/solo-test.js
 
       - uses: actions/setup-java@v4
