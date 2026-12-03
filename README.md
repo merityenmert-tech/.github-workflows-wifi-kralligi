@@ -13,6 +13,11 @@ Aynı Wi-Fi'daki telefonların birlikte oynadığı, internetsiz yerel MMORPG pr
 2. İş bitince sayfanın altındaki **Artifacts → WifiKralligi-apk** dosyasını indir, zip'ten çıkar.
 3. `app-debug.apk` dosyasını telefona kur ("bilinmeyen kaynaklardan yükleme" izni gerekir).
 
+## Görünüm
+
+Oyun WebGL ile **3B** çizilir (karakterler, canavarlar, ağaçlar, kamp ateşi, ışık ve gölge). Cihaz WebGL
+desteklemezse otomatik olarak eski 2B görünüme düşer. Elle 2B için adrese `?flat=1` eklenebilir.
+
 ## Oynamak için
 
 **Tek başına:** APK'yı aç, **Tek başıma oyna**'ya bas. İnternet, Termux ya da sunucu gerekmez;
